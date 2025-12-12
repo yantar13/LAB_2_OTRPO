@@ -1,0 +1,178 @@
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/mixins";
+// Критерий 1
+
+$primary-blue: #577399;
+$primary-blue-hover: #495867;
+$background-light: #fe5f55;
+$background-white: #f0f0ff;
+$main-text-dark: #030213;
+$main-text-gray: #374151;
+$link-text: #edddd4;
+$header-text: #edddd4;
+$author-text: #edddd4;
+$text-light-gray: #6b7280;
+$border-light: #d1d5db;
+
+$base-color-1: #bdd5ea;
+$base-color-2: #BBD3E9;
+$base-color-3: #B5D2EB;
+$base-color-4: #B2D0EB;
+$base-color-5: #B0D0EC;
+$base-color-6: #ADD0EE;
+$base-color-7: #A5CBEC;
+$base-color-8: #A0C8EB;
+
+$primary: $primary-blue;
+$secondary: $background-light;
+$success: #1cc88a;
+$info: #36b9cc;
+$warning: #f6c23e;
+$danger: #e74a3b;
+$light: $background-white;
+$dark: $main-text-dark;
+
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+  "success": $success,
+  "info": $info,
+  "warning": $warning,
+  "danger": $danger,
+  "light": $light,
+  "dark": $dark,
+  "card-1": $base-color-1,
+  "card-2": $base-color-2,
+  "card-3": $base-color-3,
+  "card-4": $base-color-4,
+  "card-5": $base-color-5,
+  "card-6": $base-color-6,
+  "card-7": $base-color-7,
+  "card-8": $base-color-8
+);
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 500px,
+  md: 700px,
+  lg: 900px,
+  xl: 1200px,
+  xxl: 1500px,
+  xxxl: 1700px
+);
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px,
+  xxxl: 1500px
+);
+
+$body-bg: $background-white;
+$body-color: $main-text-dark;
+
+@import "~bootstrap/scss/bootstrap";
+
+.card-custom {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-img-top {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  
+  &:hover .card-img-top {
+    transform: scale(1.05);
+  }
+}
+
+.card-type {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $main-text-dark;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fa-spin-custom {
+  animation: spin 1s linear infinite;
+}
+
+.bg-custom-header {
+  background-color: $background-light !important;
+}
+
+.bg-custom-footer {
+  background-color: $background-light !important;
+}
+
+.text-custom-author {
+  color: $author-text !important;
+}
+
+.bg-card-1 { background-color: $base-color-1 !important; }
+.bg-card-2 { background-color: $base-color-2 !important; }
+.bg-card-3 { background-color: $base-color-3 !important; }
+.bg-card-4 { background-color: $base-color-4 !important; }
+.bg-card-5 { background-color: $base-color-5 !important; }
+.bg-card-6 { background-color: $base-color-6 !important; }
+.bg-card-7 { background-color: $base-color-7 !important; }
+.bg-card-8 { background-color: $base-color-8 !important; }
+
+.border-card-1 { border-top: 3px solid darken($base-color-1, 20%) !important; }
+.border-card-2 { border-top: 3px solid darken($base-color-2, 20%) !important; }
+.border-card-3 { border-top: 3px solid darken($base-color-3, 20%) !important; }
+.border-card-4 { border-top: 3px solid darken($base-color-4, 20%) !important; }
+.border-card-5 { border-top: 3px solid darken($base-color-5, 20%) !important; }
+.border-card-6 { border-top: 3px solid darken($base-color-6, 20%) !important; }
+.border-card-7 { border-top: 3px solid darken($base-color-7, 20%) !important; }
+.border-card-8 { border-top: 3px solid darken($base-color-8, 20%) !important; }
+
+// Стили для модального окна
+.modal-custom {
+  .modal-header {
+    background: linear-gradient(135deg, $primary-blue, lighten($primary-blue, 10%));
+    color: white;
+    
+    .btn-close {
+      filter: invert(1);
+    }
+  }
+}
+
+// Адаптивные стили
+@media (max-width: 576px) {
+  .card-custom .card-img-top {
+    height: 200px;
+  }
+  
+  .navbar-brand {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .container-fluid {
+    max-width: 1500px;
+  }
+}

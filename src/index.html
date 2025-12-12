@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Президенты Франции - Историческая галерея</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!--Критерий 3: Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-custom-header" aria-label="Основная навигация">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <div class="logo me-2">
+                    <img src="./images/france.png" alt="Флаг Франции" style="height: 2rem; width: auto;">
+                </div>
+                <a class="navbar-brand fw-bold" href="#" aria-label="Президенты Франции - главная страница">
+                    Президенты Франции
+                </a>
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Переключить навигацию">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" aria-current="page">
+                            <i class="fas fa-home me-1" aria-hidden="true"></i>Главная
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" aria-label="О проекте">
+                            <i class="fas fa-info-circle me-1" aria-hidden="true"></i>О проекте
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" aria-label="Контактная информация">
+                            <i class="fas fa-envelope me-1" aria-hidden="true"></i>Контакты
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="container-fluid my-4" role="main">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-center mb-3">
+                    Президенты Пятой Республики
+                </h1>
+                <p class="text-center text-muted lead">Историческая галерея руководителей Франции с 1959 года</p>
+            </div>
+        </div>
+        
+        <div class="row g-4" id="presidentsContainer" role="list" aria-label="Список президентов Франции">
+            <!-- Карточки будут генерироваться через JavaScript -->
+        </div>
+        
+        <div class="text-center mt-5">
+            <button type="button" class="btn btn-primary" id="liveToastBtn" aria-label="Загрузить коллекцию президентов">
+                <i class="fas fa-download me-2" aria-hidden="true"></i>Загрузить коллекцию
+            </button>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer bg-custom-footer mt-5 py-4" role="contentinfo">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-custom-author">
+                        Афанасьев Яков
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" aria-label="LinkedIn профиль">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" aria-label="Facebook страница">
+                            <i class="fab fa-facebook" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm" aria-label="Instagram аккаунт">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Критерий 3: модальное окно -->
+    <div class="modal fade modal-custom" id="presidentModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fas fa-user-tie me-2" aria-hidden="true"></i>Информация о президенте
+                    </h5>
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-light text-dark me-3" id="modalCounter" aria-live="polite">1/5</span>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть окно"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="position-relative">
+                                <img id="modalImage" src="" class="img-fluid rounded mb-3 shadow img-modal" alt="" role="img">
+                                <div class="position-absolute top-0 start-0 m-2">
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-clock me-1" aria-hidden="true"></i><span id="modalPeriodBadge">Период</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <small class="text-muted">Портрет президента</small>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4 id="modalPresidentName" class="mb-2 text-primary"></h4>
+                            <p class="text-muted mb-3" id="modalPeriod">
+                                <i class="fas fa-calendar-alt me-2" aria-hidden="true"></i>
+                            </p>
+                            <div class="mb-3">
+                                <span class="badge bg-info text-dark">
+                                    <i class="fas fa-landmark me-1" aria-hidden="true"></i><span id="modalParty">Партия</span>
+                                </span>
+                            </div>
+                            <p id="modalBio" class="mb-3" style="text-align: justify; line-height: 1.6;"></p>
+                            <div class="alert alert-info" role="note">
+                                <h6 class="alert-heading">
+                                    <i class="fas fa-lightbulb me-2" aria-hidden="true"></i>Интересный факт
+                                </h6>
+                                <hr>
+                                <p class="mb-0" id="modalFact"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Закрыть модальное окно">
+                        <i class="fas fa-times me-1" aria-hidden="true"></i>Закрыть
+                    </button>
+                    <div class="btn-group" role="group" aria-label="Навигация по президентам">
+                        <button type="button" class="btn btn-outline-primary" id="prevPresident" aria-label="Предыдущий президент">
+                            <i class="fas fa-chevron-left me-1" aria-hidden="true"></i> Назад
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="nextPresident" aria-label="Следующий президент">
+                            Вперед <i class="fas fa-chevron-right ms-1" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Критерий 3: Toast уведомления -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="downloadToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-primary text-white">
+                <i class="fas fa-sync-alt fa-spin-custom me-2" aria-hidden="true"></i>
+                <strong class="me-auto">Системное уведомление</strong>
+                <small>Только что</small>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Закрыть уведомление"></button>
+            </div>
+            <div class="toast-body">
+                <i class="fas fa-info-circle me-2 text-primary" aria-hidden="true"></i>
+                На текущий момент функция загрузки коллекции недоступна. Пожалуйста, попробуйте позже.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
